@@ -1,0 +1,2457 @@
+/*
+  ============================================================
+  COMENTARIOS GENERALES DEL ARCHIVO CSS
+  ============================================================
+  Este es el archivo de estilos (styles.css) de tu página web.
+  Aquí se define cómo se ve cada elemento HTML: sus colores, tamaños,
+  posiciones, fuentes, sombras, etc.
+
+  Piensa en este archivo como la "ropa" y el "maquillaje" de tu esqueleto HTML.
+
+  Los comentarios en CSS se escriben así: /* Tu comentario aquí */
+/*
+  ============================================================
+  SISTEMA WEB PARA GESTIÓN DE VENTAS, INVENTARIO Y PEDIDOS
+  ============================================================
+  Archivo: css/styles.css
+  Descripción: Hoja de estilos completa del sitio
+  Paleta de colores:
+    --beige-light : #fdf6f0  (fondo principal, muy claro, casi blanco)
+    --beige       : #f5e6d8  (fondo de secciones alternas, un poco más oscuro que el light)
+    --rose-pale   : #fce4ec  (rosa muy pálido, para acentos suaves)
+    --rose-light  : #f8d7e3  (rosa claro)
+    --rose        : #e8a0b4  (rosa principal, un tono medio)
+    --rose-dark   : #c4728a  (rosa oscuro, usado para botones principales y estados activos)
+    --rose-deep   : #a85470  (rosa muy oscuro, para textos importantes y énfasis)
+    --brown-light : #c4a090  (marrón claro)
+    --brown       : #8b5e52  (marrón principal, para texto general)
+    --brown-dark  : #5c3d35  (marrón oscuro, para encabezados y texto fuerte)
+    --white       : #ffffff  (blanco puro)
+    --gray-light  : #f9f9f9  (gris muy claro)
+    --text-muted  : #a0867c  (marrón grisáceo, para texto secundario o menos importante)
+  Tipografías:
+    'Playfair Display': serif, para títulos y h1-h3
+    'Lato': sans-serif, para cuerpo y párrafos
+  Tamaños de fuente:
+    h1: clamp(2.2rem, 5vw, 3.5rem) — responsivo
+    h2: 2rem
+    h3: 1.3rem
+    body: 0.95rem / 1rem
+    small: 0.8rem
+  ============================================================
+*/
+
+
+/*
+  ── 1. RESET Y VARIABLES GLOBALES ──
+  ===================================
+*/
+/*
+  Reset universal:
+  - `*`, `*::before`, `*::after`: Aplica estas reglas a TODOS los elementos de la página.
+  - `margin: 0; padding: 0;`: Elimina los márgenes y rellenos predeterminados que los navegadores
+    suelen añadir a los elementos. Esto nos da un control total sobre el espaciado.
+  - `box-sizing: border-box;`: Esta es una regla muy importante. Hace que el ancho y alto
+    de un elemento incluyan su `padding` (relleno) y `border` (borde). Sin esto, añadir
+    relleno o borde aumentaría el tamaño total del elemento, lo que puede causar problemas de diseño.
+*/
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables CSS: valores reutilizables en todo el archivo */
+/*
+  Aquí se definen "variables" de CSS. Son como atajos para valores que se usan
+  muchas veces, como colores, fuentes o tamaños de sombra.
+  Para usar una variable, se escribe `var(--nombre-de-la-variable)`.
+  Si quieres cambiar un color globalmente, solo necesitas cambiarlo aquí.
+*/
+:root {
+  /* ── Paleta de colores ── */
+  --beige-light : #fdf6f0;
+  --beige       : #f5e6d8;
+  --beige-mid   : #ede0d4;
+  --rose-pale   : #fce4ec;
+  --rose-light  : #f8d7e3;
+  --rose        : #e8a0b4;
+  --rose-dark   : #c4728a;
+  --rose-deep   : #a85470;
+  --brown-light : #c4a090;
+  --brown       : #8b5e52;
+  --brown-dark  : #5c3d35;
+  --white       : #ffffff;
+  --gray-light  : #f9f9f9;
+  --text-muted  : #a0867c;
+
+  /* ── Tipografías ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body   : 'Lato', Arial, sans-serif;
+
+  /* ── Sombras ── */
+  --shadow-sm : 0 2px 8px rgba(139, 94, 82, 0.1);
+  --shadow-md : 0 4px 20px rgba(139, 94, 82, 0.15);
+  --shadow-lg : 0 8px 40px rgba(139, 94, 82, 0.2);
+
+  /* ── Bordes redondeados ── */
+  --radius-sm : 8px;
+  --radius-md : 14px;
+  --radius-lg : 22px;
+
+  /* ── Transiciones ── */
+  --trans : 0.3s ease;
+
+  /* ── Ancho máximo del contenido ── */
+  --max-w: 1200px;
+}
+
+/*
+  ── Scroll suave al hacer clic en los enlaces de navegación ──
+  `scroll-behavior: smooth;`: Hace que cuando hagas clic en un enlace que te lleva
+  a otra sección de la misma página (por ejemplo, de "Inicio" a "Catálogo"),
+  la página se desplace suavemente en lugar de saltar de golpe.
+*/
+html { scroll-behavior: smooth; }
+
+/*
+  ── Estilos base del cuerpo (`<body>`) ──
+  Aquí se definen los estilos generales para todo el texto y el fondo de la página.
+  - `font-family`: La fuente principal para el texto (Lato).
+  - `font-size`: El tamaño de letra base.
+  - `line-height`: El espacio entre líneas de texto, para que sea más legible.
+  - `color`: El color de texto predeterminado.
+  - `background-color`: El color de fondo de toda la página.
+  - `overflow-x: hidden;`: Evita que aparezca una barra de desplazamiento horizontal
+    si algún contenido se sale de los límites de la pantalla.
+*/
+body {
+  font-family: var(--font-body);       /* Lato para todo el texto */
+  font-size: 0.95rem;                  /* Tamaño de letra base */
+  line-height: 1.7;                    /* Interlineado cómodo */
+  color: var(--brown-dark);            /* Color de texto principal */
+  background-color: var(--beige-light);/* Fondo general muy claro */
+  overflow-x: hidden;                  /* Evita el desplazamiento horizontal no deseado */
+}
+
+/*
+  Reseteo de listas (`<ul>`):
+  `list-style: none;`: Elimina los puntos o números predeterminados que aparecen
+  al lado de los elementos de una lista.
+*/
+ul { list-style: none; }
+
+/*
+  Links sin subrayado por defecto (`<a>`):
+  `text-decoration: none;`: Elimina el subrayado que los enlaces tienen por defecto.
+  `color: inherit;`: Hace que los enlaces hereden el color de texto de su elemento padre.
+*/
+a { text-decoration: none; color: inherit; }
+
+/* Imágenes responsivas (`<img>`): `max-width: 100%;` asegura que las imágenes nunca
+   sean más anchas que su contenedor, y `display: block;` ayuda a controlar su espaciado. */
+img { max-width: 100%; display: block; }
+
+
+/* ══════════════════════════════════════════════════════════
+   2. TIPOGRAFÍA – ENCABEZADOS
+   Todos los h1-h4 usan Playfair Display serif para elegancia
+   ══════════════════════════════════════════════════════════ */
+/*
+  Estilos generales para todos los encabezados (h1, h2, h3, h4):
+  - `font-family`: Usan la fuente 'Playfair Display' para un estilo más elegante.
+  - `color`: El color de texto predeterminado para los encabezados.
+  - `line-height`: Espacio entre líneas para los encabezados.
+*/
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--brown-dark);
+  line-height: 1.25;
+}
+
+/*
+  h1: Título principal.
+  `font-size: clamp(2.2rem, 5vw, 3.5rem);`: Esta es una función muy útil para hacer el texto responsivo.
+  Significa que el tamaño de la fuente será:
+  - Mínimo: 2.2rem (cuando la pantalla es muy pequeña)
+  - Ideal: 5vw (5% del ancho de la ventana, se ajusta con el tamaño de la pantalla)
+  - Máximo: 3.5rem (cuando la pantalla es muy grande)
+*/
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1rem; }
+
+
+/* ══════════════════════════════════════════════════════════
+   3. COMPONENTES REUTILIZABLES – BOTONES
+   Dos estilos principales: primario (relleno) y outline (borde)
+   ==========================================================
+   Aquí se definen los estilos para los diferentes tipos de botones
+   que se usan en la página. Si quieres cambiar el aspecto de los botones
+   (colores, forma, tamaño), este es el lugar.
+   ══════════════════════════════════════════════════════════ */
+
+/*
+  ── Botón primario (`.btn-primary`): Fondo rosa oscuro, texto blanco.
+*/
+/* ── Botón primario: fondo rose-dark, texto blanco ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  background: var(--rose-dark);       /* Rosa oscuro */
+  color: var(--white);
+  border: none;
+  border-radius: 50px;                /* Bordes completamente redondeados */
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+  text-align: center;
+}
+/*
+  `&:hover`: Estos estilos se aplican cuando el cursor del mouse está sobre el botón.
+  - `background`: Cambia el color de fondo a un rosa más oscuro.
+  - `transform: translateY(-2px);`: Mueve el botón ligeramente hacia arriba para un efecto visual.
+  - `box-shadow`: Añade una sombra para darle profundidad.
+*/
+.btn-primary:hover {
+  background: var(--rose-deep);       /* Más oscuro al pasar el mouse */
+  transform: translateY(-2px);        /* Pequeño movimiento hacia arriba */
+  box-shadow: 0 6px 20px rgba(196, 114, 138, 0.35);
+}
+/* ── Botón outline: borde rose-dark, sin relleno ── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  background: transparent;
+  color: var(--rose-dark);
+  border: 2px solid var(--rose-dark);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+/* `&:hover`: Cuando el cursor está sobre el botón outline, se rellena de color. */
+.btn-outline:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+/* ── Botón secundario: fondo beige, texto brown ── */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  background: var(--beige-mid);
+  color: var(--brown);
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+/* `&:hover`: Cuando el cursor está sobre el botón secundario, cambia a un marrón claro. */
+.btn-secondary:hover {
+  background: var(--brown-light);
+  color: var(--white);
+}
+
+/*
+  Botón de impresión (`.btn-print`):
+  Este botón tiene un estilo particular para destacarse, usado para imprimir notas o facturas.
+  Puedes cambiar su color de fondo (`background`) o el color del texto (`color`).
+*/
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: var(--brown);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--trans);
+  margin-top: 1rem;
+}
+/* `&:hover`: Cambia a un marrón más oscuro al pasar el mouse. */
+.btn-print:hover { background: var(--brown-dark); }
+
+/*
+  Botón de ancho completo (`.btn-full`):
+  Esta clase se añade a los botones dentro de formularios para que ocupen todo el ancho disponible.
+  `justify-content: center;`: Centra el texto y el ícono dentro del botón.
+*/
+.btn-full { width: 100%; justify-content: center; }
+
+
+/* ══════════════════════════════════════════════════════════
+   4. ENCABEZADOS DE SECCIÓN (section-header)
+   Patrón reutilizado en todos los módulos
+   ==========================================================
+   Este estilo se aplica a los títulos y subtítulos de cada sección principal
+   de la página (Inicio, Catálogo, Contacto, etc.).
+   Si quieres cambiar cómo se ven los títulos de las secciones, este es el lugar.
+   ══════════════════════════════════════════════════════════ */
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+/* Etiqueta pequeña de categoría / subtítulo (`.section-tag`) sobre el h2. */
+/* Etiqueta pequeña de categoría / subtítulo sobre el h2 */
+.section-tag {
+  display: inline-block;
+  padding: 0.3rem 1.2rem;
+  background: var(--rose-pale);
+  color: var(--rose-deep);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+/* Margen inferior para el título principal de la sección. */
+.section-header h2 {
+  margin-bottom: 0.5rem;
+}
+/* Estilos para el párrafo descriptivo de la sección.
+   Puedes cambiar el color (`color`) o el tamaño de fuente (`font-size`). */
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   5. BARRA DE NAVEGACIÓN (navbar)
+   Fixed en la parte superior. Cambia estilo al hacer scroll.
+   ==========================================================
+   Aquí se definen los estilos para la barra de navegación superior.
+   - `position: fixed;`: Hace que la barra se quede siempre visible en la parte superior
+     de la pantalla, incluso al hacer scroll.
+   - `z-index: 1000;`: Asegura que la barra de navegación esté por encima de la mayoría
+     de los otros elementos de la página.
+   ══════════════════════════════════════════════════════════ */
+.navbar {
+  /* `position: fixed;`: Mantiene la barra en la parte superior de la ventana. */
+  position: fixed;                     /* Siempre visible al hacer scroll */
+  top: 0; left: 0; right: 0;
+  z-index: 1000;                       /* Por encima de todo el contenido */
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: rgba(253, 246, 240, 0.92);/* Beige semitransparente */
+  backdrop-filter: blur(12px);          /* Efecto cristal/blur */
+  border-bottom: 1px solid var(--beige-mid);
+  transition: box-shadow var(--trans), padding var(--trans);
+  /* `backdrop-filter: blur(12px);`: Crea un efecto de "cristal esmerilado" detrás de la barra. */
+}
+
+/*
+  `.navbar.scrolled`: Estos estilos se aplican cuando la clase `scrolled`
+  se añade a la barra de navegación con JavaScript (cuando el usuario se desplaza).
+  Puedes cambiar la sombra (`box-shadow`) o el relleno (`padding`) aquí.
+*/
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+  padding: 0.6rem 2rem;
+  /* `padding`: Reduce la altura de la barra cuando se hace scroll. */
+}
+
+/* Logo: ícono + nombre del emprendimiento */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  flex-shrink: 0;
+}
+/* Estilos para el ícono dentro del logo. */
+.nav-logo i { color: var(--rose-dark); font-size: 1.2rem; }
+
+/* Lista de enlaces de navegación (`.nav-links`): */
+
+/* Lista de enlaces de navegación: horizontal en desktop */
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+  justify-content: center;
+}
+/* Estilos para cada enlace individual (`<a>`) dentro de la lista. */
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brown);
+  transition: all var(--trans);
+}
+/*
+  `&:hover`: Cuando el cursor está sobre un enlace, cambia su fondo y color.
+  `&.active`: Cuando un enlace está activo (la sección correspondiente está visible),
+  también cambia su fondo y color para destacarse.
+*/
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--rose-pale);
+  color: var(--rose-deep);
+}
+/* Botón del carrito en la navbar */
+.nav-cart-btn {
+  position: relative;
+  background: var(--rose-dark);
+  color: var(--white);
+  border: none;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--trans);
+  flex-shrink: 0;
+}
+/* `&:hover`: Efecto de escala y cambio de color al pasar el mouse sobre el botón del carrito. */
+.nav-cart-btn:hover { background: var(--rose-deep); transform: scale(1.08); }
+
+/* Badge rojo con la cantidad de ítems (`.cart-count`): */
+
+/* Badge rojo con la cantidad de ítems */
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  background: #e53935;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--beige-light);
+  pointer-events: none;
+}
+
+/*
+  Botón hamburguesa (`.nav-toggle`):
+  `display: none;`: Por defecto, este botón está oculto en pantallas grandes.
+  Se hace visible en `@media (max-width: 768px)` para dispositivos móviles. */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--brown-dark);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   6. PANEL LATERAL DEL CARRITO
+   ==========================================================
+   Estilos para el panel que se desliza desde la derecha de la pantalla
+   para mostrar el contenido del carrito de compras.
+   - `right: -420px;`: Por defecto, el panel está fuera de la pantalla a la derecha.
+   - `z-index: 2000;`: Asegura que esté por encima de la barra de navegación y otros elementos.
+   - `transition: right 0.4s ...;`: Define una animación suave cuando el panel se abre o cierra.
+   Si quieres cambiar el ancho del panel, modifica `width`.
+   ══════════════════════════════════════════════════════════ */
+
+.cart-panel {
+  position: fixed;
+  top: 0; right: -420px;              /* Oculto fuera de pantalla */
+  width: 400px;
+  max-width: 100vw;
+  height: 100vh;
+  background: var(--white);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Animación suave */
+  overflow: hidden;
+}
+
+/*
+  `.cart-panel.open`: Cuando JavaScript añade la clase `open`, el panel se desliza
+  hacia la posición `right: 0;` (visible en pantalla). */
+.cart-panel.open { right: 0; }
+
+/* Encabezado del carrito */
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--beige-mid);
+  background: var(--rose-pale);
+}
+/* Estilos para el título "Mi Carrito". */
+.cart-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--rose-deep);
+  /* `display: flex; align-items: center; gap: 0.5rem;`: Alinea el ícono y el texto horizontalmente. */
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.close-cart {
+  background: none; border: none;
+  font-size: 1.3rem; cursor: pointer;
+  color: var(--brown);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--trans);
+}
+.close-cart:hover { background: var(--rose-light); color: var(--rose-deep); }
+
+/* Lista de ítems del carrito (scroll si hay muchos) */
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/*
+  Estilo de cada ítem individual (`.cart-item`) dentro del carrito.
+*/
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--beige-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--beige-mid);
+  animation: slideIn 0.3s ease;       /* Aparece con animación */
+}
+/* Animación para que los ítems aparezcan suavemente al ser añadidos. */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Ícono del producto en el carrito */
+.cart-item-icon {
+  width: 42px; height: 42px;
+  background: var(--rose-pale);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  color: var(--rose-dark);
+  flex-shrink: 0;
+}
+/* Información del producto (nombre, cantidad, precio unitario). */
+.cart-item-info { flex: 1; min-width: 0; }
+/* Nombre del producto. `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`
+   hace que el texto largo se corte con puntos suspensivos si no cabe. */
+.cart-item-info strong {
+  font-size: 0.88rem;
+  color: var(--brown-dark);
+  display: block;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Cantidad y precio unitario. */
+.cart-item-info small { color: var(--text-muted); font-size: 0.78rem; }
+/* Precio subtotal de cada ítem. */
+.cart-item-price {
+  font-weight: 700;
+  color: var(--rose-deep);
+  font-size: 0.85rem;
+  /* `white-space: nowrap;`: Evita que el precio se divida en varias líneas. */
+  white-space: nowrap;
+}
+/* Botón para eliminar ítem del carrito */
+.cart-item-remove {
+  background: none; border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color var(--trans);
+  /* `color: var(--text-muted);`: Color grisáceo por defecto. */
+}
+/* `&:hover`: Cambia a rojo al pasar el mouse para indicar que es una acción de eliminar. */
+.cart-item-remove:hover { color: #e53935; }
+
+/* Resumen de totales del carrito */
+.cart-summary {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--beige-mid);
+  background: var(--beige-light);
+}
+/* Estilos para los párrafos de subtotal y total. */
+.cart-summary p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.cart-total-line {
+  font-size: 1.05rem !important;
+  color: var(--brown-dark) !important;
+  font-weight: 700;
+}
+
+/*
+  Botones de acción del carrito (`.cart-actions`): "Vaciar" y "Generar Factura".
+*/
+.cart-actions {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid var(--beige-mid);
+}
+.cart-actions .btn-secondary,
+.cart-actions .btn-primary { flex: 1; justify-content: center; }
+/*
+  Mensaje de carrito vacío (`.cart-empty-msg`):
+*/
+/* Carrito vacío (estado inicial) */
+.cart-empty-msg {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+.cart-empty-msg i { font-size: 3rem; margin-bottom: 1rem; display: block; }
+
+
+/*
+  Overlay semitransparente (`.overlay`):
+  Esta capa oscura aparece sobre el resto de la página cuando el carrito (o lightbox)
+  está abierto, para enfocar la atención en el elemento principal.
+  - `inset: 0;`: Ocupa todo el ancho y alto de la ventana.
+  - `opacity: 0; pointer-events: none;`: Por defecto, es invisible y no se puede interactuar con él.
+*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+/* `&.active`: Cuando JavaScript añade la clase `active`, el overlay se vuelve visible. */
+.overlay.active { opacity: 1; pointer-events: all; }
+
+
+
+/* ══════════════════════════════════════════════════════════
+   7. HERO / SECCIÓN INICIO
+   Layout en dos columnas: texto + carrusel
+   ══════════════════════════════════════════════════════════ */
+.hero {
+  /* `min-height: 100vh;`: Asegura que la sección ocupe al menos toda la altura de la ventana. */
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  /* `display: grid; grid-template-columns: 1fr 1fr;`: Organiza el contenido en dos columnas
+     de igual ancho. Si quieres cambiar a una columna, modifica `grid-template-columns: 1fr;`
+     (esto ya se hace en el diseño responsivo para móviles).
+  */
+  display: grid;
+  grid-template-columns: 1fr 1fr;    /* Dos columnas iguales */
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Etiqueta pequeña del hero */
+.hero-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: var(--rose-pale);
+  color: var(--rose-deep);
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+/* Título principal del Hero (`.hero-title`). */
+/* Título principal con em en cursiva Playfair */
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 1.25rem;
+  color: var(--brown-dark);
+}
+/* Estilos para el texto en cursiva (`<em>`) dentro del título.
+   Puedes cambiar el color (`color`). */
+.hero-title em {
+  color: var(--rose-deep);
+  font-style: italic;
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+/*
+  Contenedor de los botones del Hero (`.hero-btns`).
+  `flex-wrap: wrap;`: Permite que los botones salten a la siguiente línea si no caben.
+*/
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+/* Estadísticas decorativas en el hero */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+}
+.stat span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+.stat small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   8. CARRUSEL DE IMÁGENES
+   ==========================================================
+   Estilos para el carrusel de imágenes en la sección Hero.
+   - `aspect-ratio: 4/3;`: Mantiene una proporción de ancho/alto fija para el carrusel.
+   ══════════════════════════════════════════════════════════ */
+.carousel-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  /* `overflow: hidden;`: Asegura que las imágenes no se salgan de los bordes redondeados. */
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/3;                  /* Proporción fija */
+}
+
+.carousel {
+  width: 100%; height: 100%;
+  position: relative;
+}
+
+/*
+  Cada slide (`.slide`) ocupa todo el espacio del carrusel.
+  - `opacity: 0;`: Por defecto, los slides están ocultos.
+  - `transition: opacity 0.7s ease;`: Anima suavemente la aparición/desaparición de los slides.
+*/
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;     /* Fade suave entre slides */
+}
+/* `&.active`: Cuando un slide tiene la clase `active`, se vuelve visible. */
+.slide.active { opacity: 1; }
+
+/* La imagen llena el slide sin deformarse */
+.slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/*
+  Caption superpuesto (`.slide-caption`) en la parte inferior de cada slide.
+*/
+.slide-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(transparent, rgba(92, 61, 53, 0.7));
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/*
+  Botones de navegación (`.carousel-btn`) para avanzar/retroceder en el carrusel.
+*/
+.carousel-btn {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.85);
+  border: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--rose-deep);
+  cursor: pointer;
+  z-index: 10;
+  transition: all var(--trans);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+/* `&:hover`: Efecto visual al pasar el mouse sobre los botones de flecha. */
+.carousel-btn:hover { background: var(--rose-dark); color: var(--white); }
+/* Posicionamiento de las flechas a la izquierda y derecha. */
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+
+/* Puntitos indicadores de posición */
+.carousel-dots {
+  position: absolute;
+  bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+  z-index: 10;
+}
+.dot {
+  width: 8px; height: 8px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+/* `&.active`: Cuando un punto está activo, se alarga y cambia de color. */
+.dot.active {
+  background: var(--white);
+  width: 22px;
+  border-radius: 10px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   9. SECCIÓN CARACTERÍSTICAS / FUNCIONALIDADES
+   ══════════════════════════════════════════════════════════ */
+/*
+  Estilos para la sección de características (`.features`).
+  - `background: var(--beige);`: Usa un color de fondo ligeramente diferente
+    para esta sección para distinguirla.
+*/
+.features {
+  padding: 5rem 2rem;
+  /* `background: var(--beige);`: Color de fondo para esta sección. */
+  background: var(--beige);           /* Fondo ligeramente más oscuro */
+}
+.features .section-header,
+.features > * { max-width: var(--max-w); margin-left: auto; margin-right: auto; }
+
+/* Grid de 3 columnas en desktop */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: var(--max-w);
+  margin: 0 auto; /* Centra la cuadrícula en la página. */
+  /*
+    `grid-template-columns: repeat(3, 1fr);`: Crea 3 columnas de igual ancho.
+    Puedes cambiar `3` por `2` o `4` para tener más o menos columnas en desktop. */
+}
+
+/* Tarjeta de característica */
+.feature-card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--beige-mid);
+  transition: transform var(--trans), box-shadow var(--trans);
+  text-align: center;
+}
+/* `&:hover`: Efecto visual al pasar el mouse sobre la tarjeta. */
+.feature-card:hover {
+  /* `transform: translateY(-5px);`: Mueve la tarjeta ligeramente hacia arriba. */
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+.feature-icon {
+  width: 64px; height: 64px;
+  background: var(--rose-pale);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  color: var(--rose-deep);
+  margin: 0 auto 1.25rem;
+}
+/* Estilos para el título de la característica. */
+.feature-card h3 { margin-bottom: 0.5rem; font-size: 1.05rem; }
+/* Estilos para la descripción de la característica. */
+.feature-card p  { color: var(--text-muted); font-size: 0.88rem; }
+
+
+/* ══════════════════════════════════════════════════════════
+   10. MÓDULO CATÁLOGO
+   ══════════════════════════════════════════════════════════ */
+.catalog {
+  /* `max-width: var(--max-w); margin: 0 auto;`: Centra el contenido del catálogo. */
+  padding: 5rem 2rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+/*
+  Filtros de categoría (`.catalog-filter`).
+*/
+
+/* Filtros de categoría */
+.catalog-filter {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+/* Estilos para cada botón de filtro (`.filter-btn`). */
+.filter-btn {
+  padding: 0.45rem 1.2rem;
+  border: 2px solid var(--beige-mid);
+  border-radius: 50px;
+  background: var(--white);
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+/* `&:hover` y `&.active`: Cambian el estilo del botón cuando está activo o al pasar el mouse. */
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--rose-dark);
+  border-color: var(--rose-dark);
+  color: var(--white);
+}
+
+/* Grid de productos: 4 en desktop */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  /*
+    `grid-template-columns: repeat(4, 1fr);`: Crea 4 columnas de igual ancho para los productos.
+    Puedes cambiar `4` por `3` o `5` si quieres más o menos productos por fila en desktop.
+  */
+}
+
+/* Tarjeta de producto */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--beige-mid);
+  text-align: center;
+  position: relative;
+  transition: transform var(--trans), box-shadow var(--trans);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+/* `&:hover`: Efecto visual al pasar el mouse sobre la tarjeta del producto. */
+.product-card:hover {
+  /* `transform: translateY(-4px);`: Mueve la tarjeta ligeramente hacia arriba. */
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Badge de destaque: Popular, Nuevo, Bestseller */
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 0.2rem 0.7rem;
+  background: var(--rose-dark);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* `&.new`: Estilo específico para el badge "Nuevo" (color verde). */
+.product-badge.new { background: #4caf50; } /* Verde para "Nuevo" */
+
+
+/* Ícono del producto */
+.product-icon {
+  font-size: 2.5rem;
+  color: var(--rose-dark);
+  margin: 0.5rem 0;
+  height: 60px;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Nombre del producto. */
+.product-name {
+  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+/* Descripción del producto. */
+.product-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Precio del producto (`.product-price`).
+   Puedes cambiar el tamaño (`font-size`) o el color (`color`). */
+
+/* Precio en color rose-deep y fuente grande */
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  font-family: var(--font-display);
+  margin: 0.25rem 0;
+}
+
+/*
+  Control de cantidad (`.qty-control`) con botones de más y menos.
+*/
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0.25rem auto;
+  width: fit-content;
+  border: 1px solid var(--beige-mid);
+  border-radius: 50px;
+  overflow: hidden;
+}
+/* Estilos para los botones de más/menos (`.qty-btn`). */
+.qty-btn {
+  background: var(--beige-light);
+  border: none;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--rose-dark);
+  font-weight: 700;
+  transition: background var(--trans);
+  /* `padding: 0.3rem 0.75rem;`: Puedes ajustar el tamaño de los botones. */
+}
+/* `&:hover`: Cambia el fondo al pasar el mouse. */
+.qty-btn:hover { background: var(--rose-pale); }
+.qty-input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid var(--beige-mid);
+  border-right: 1px solid var(--beige-mid);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  background: var(--white);
+  padding: 0.3rem 0;
+  -moz-appearance: textfield;        /* Firefox: quita flechas del number input */
+  /* `width: 40px;`: Puedes ajustar el ancho del campo de cantidad. */
+}
+/* `-webkit-appearance: none;`: Quita las flechas de los campos numéricos en navegadores Webkit (Chrome, Safari). */
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* Botones de la tarjeta de producto */
+.product-btns {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+/* Estilos para los botones "Agregar" y "Personalizar" dentro de la tarjeta.
+   `flex: 1;`: Hace que los botones ocupen el mismo ancho.
+   `padding` y `font-size`: Puedes ajustar el tamaño y el texto de los botones. */
+.product-btns .btn-primary,
+.product-btns .btn-outline {
+  flex: 1;
+  justify-content: center;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+/* Tarjeta oculta por filtro */
+.product-card.hidden {
+  display: none;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   11. MÓDULO PERSONALIZACIÓN
+   ==========================================================
+   Estilos para la sección de personalización de pedidos.
+   - `background: var(--beige);`: Usa un color de fondo diferente.
+   ══════════════════════════════════════════════════════════ */
+.personalization {
+  padding: 5rem 2rem;
+  background: var(--beige);
+  /* `background: var(--beige);`: Color de fondo para esta sección. */
+
+}
+.personalization .section-header {
+  max-width: var(--max-w);
+  margin-left: auto; margin-right: auto;
+  margin-bottom: 3rem;
+}
+
+/* Contenedor en dos columnas: formulario | nota de pedido */
+.personalization-container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* `grid-template-columns: 1fr 1fr;`: Divide la sección en dos columnas (formulario y nota).
+     Puedes cambiarlo a `1fr` en móviles para que se apilen. */
+  gap: 2.5rem;
+  /* `align-items: start;`: Alinea el contenido de las columnas en la parte superior. */
+  align-items: start;
+}
+
+/* Tarjeta del formulario */
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--beige-mid);
+}
+/* Estilos para el título del formulario. */
+.form-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--rose-deep);
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--beige-mid);
+}
+
+/*
+  Estilos para cada grupo de campo (`.form-group`) en los formularios.
+*/
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 0.4rem;
+}
+/* Estilos para el ícono dentro de la etiqueta del campo. */
+.form-group label i { color: var(--rose-dark); font-size: 0.8rem; }
+
+
+/* Estilo base de inputs, selects y textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--beige-mid);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--brown-dark);
+  background: var(--beige-light);
+  transition: border-color var(--trans), box-shadow var(--trans);
+  outline: none;
+}
+/* `&:focus`: Estilos que se aplican cuando el usuario hace clic o escribe en un campo. */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--rose-dark);
+  box-shadow: 0 0 0 3px rgba(196, 114, 138, 0.12);
+  background: var(--white);
+  /* `border-color` y `box-shadow`: Cambian el borde y añaden una sombra para indicar que el campo está activo. */
+  /* `background: var(--white);`: Cambia el fondo a blanco. */
+
+}
+.form-group textarea { resize: vertical; }
+
+/* Mensaje de error de validación */
+.field-error {
+  display: block;
+  font-size: 0.78rem;
+  color: #e53935;
+  margin-top: 0.25rem;
+  min-height: 1em;
+}
+
+/*
+  Contenedor de los botones del formulario de personalización (`.form-actions`).
+*/
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ── NOTA DE PEDIDO (para imprimir) ── */
+.order-note-wrap {
+  /* `display: flex; flex-direction: column; align-items: center;`:
+     Centra la nota de pedido y el botón de imprimir verticalmente. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/*
+  Estilos para la hoja de la nota de pedido (`.order-note`).
+  - `border-top: 4px solid var(--rose-dark);`: Un borde decorativo en la parte superior.
+*/
+
+/* Hoja de nota de pedido */
+.order-note {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--beige-mid);
+  width: 100%;
+  /* Borde decorativo superior */
+  border-top: 4px solid var(--rose-dark);
+}
+/*
+  Encabezado de la nota (`.note-header`).
+*/
+/* Encabezado de la nota */
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--beige-mid);
+  /* `border-bottom: 1px dashed var(--beige-mid);`: Una línea punteada decorativa. */
+}
+.note-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+/* Título "NOTA DE PEDIDO". */
+.note-title h3 {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--brown-dark);
+  text-align: right;
+}
+/* Número de pedido. */
+.note-title p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+/*
+  Filas de datos de la nota (`.note-row`).
+*/
+/* Filas de datos de la nota */
+.note-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--beige-light);
+  font-size: 0.88rem;
+}
+/* Estilos para las etiquetas (`<span>`) de cada fila. */
+.note-row span { color: var(--text-muted); min-width: 90px; }
+/* Estilos para los valores (`<strong>`) de cada fila. */
+.note-row strong { color: var(--brown-dark); }
+
+/* Fila de descripción (más larga) */
+.note-desc-row {
+  padding: 0.75rem 0;
+  font-size: 0.88rem;
+}
+/* Estilos para la etiqueta de la descripción. */
+.note-desc-row span { color: var(--text-muted); display: block; margin-bottom: 0.3rem; }
+/* Estilos para el párrafo de la descripción. */
+.note-desc-row p {
+  color: var(--brown-dark);
+  background: var(--beige-light);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+/*
+  Pie de la nota (`.note-footer`).
+*/
+.note-footer {
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.note-thanks {
+  /* `font-family: var(--font-display); font-style: italic;`: Usa la fuente de títulos en cursiva. */
+  font-family: var(--font-display);
+
+  font-style: italic;
+  color: var(--rose-deep) !important;
+  font-size: 1rem !important;
+  margin-top: 0.25rem;
+}
+
+/* Área de firma */
+/* `text-align: right;`: Alinea la firma a la derecha. */
+.note-signature {
+
+  margin-top: 2.5rem;
+  text-align: right;
+}
+.sig-line {
+  width: 160px;
+  height: 1px;
+  background: var(--brown-light);
+  margin-left: auto;
+  margin-bottom: 0.4rem;
+}
+/* Estilos para el texto "Firma / Sello". */
+.note-signature p {
+
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   12. MÓDULO FACTURAS
+   ══════════════════════════════════════════════════════════ */
+/*
+  Estilos para la sección de facturas (`.invoices`).
+*/
+.invoices {
+  padding: 5rem 2rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  /* `max-width` y `margin: 0 auto;`: Centra el contenido de la sección. */
+}
+
+.invoice-area {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--beige-mid);
+}
+/*
+  Mensaje de estado vacío (`.invoice-empty`).
+*/
+/* Estado vacío */
+.invoice-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+.invoice-empty i {
+  /* `font-size: 4rem;`: Tamaño grande para el ícono. */
+  font-size: 4rem;
+
+  color: var(--beige-mid);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ── Documento de factura ── */
+.invoice-document {
+  max-width: 780px;
+  margin: 0 auto;
+}
+/*
+  Encabezado de la factura (`.invoice-header`).
+*/
+/* Encabezado de la factura */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--rose-dark);
+  /* `border-bottom: 3px solid var(--rose-dark);`: Un borde grueso decorativo. */
+}
+.inv-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+/* Información de la empresa. */
+.inv-company p { font-size: 0.82rem; color: var(--text-muted); }
+.inv-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  text-align: right;
+}
+/* Número, fecha y hora de la factura. */
+.inv-meta p {
+
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Sección de datos del cliente en la factura */
+.inv-client-section {
+  background: var(--beige-light);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  border-left: 3px solid var(--rose-dark);
+}
+/* Título de la sección de cliente. */
+.inv-client-section h4 {
+
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rose-deep);
+  margin-bottom: 0.5rem;
+}
+.inv-client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  /* `grid-template-columns: 1fr 1fr;`: Dos columnas para nombre y teléfono. */
+}
+/* Estilos para los datos del cliente. */
+.inv-client-grid p { font-size: 0.88rem; color: var(--brown); }
+
+/* Tabla de productos en la factura */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+}
+/* Encabezado de la tabla (`<thead>`). */
+.inv-table thead { background: var(--rose-dark); color: var(--white); }
+.inv-table th {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  /* `letter-spacing` y `text-transform`: Estilos para las letras mayúsculas espaciadas. */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* Celdas de la tabla (`<td>`). */
+.inv-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--beige-mid);
+  color: var(--brown-dark);
+}
+/* `&:hover`: Resalta la fila al pasar el mouse. */
+.inv-table tbody tr:hover { background: var(--beige-light); }
+
+/* Totales de la factura */
+.inv-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-top: 2px solid var(--beige-mid);
+  /* `align-items: flex-end;`: Alinea los totales a la derecha. */
+}
+.inv-total-row {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+/* Estilos para las etiquetas de los totales (Subtotal, IVA, TOTAL). */
+.inv-total-row span { color: var(--text-muted); }
+/* Estilos para los valores de los totales. `min-width` y `text-align: right;`
+   ayudan a alinear los números correctamente. */
+.inv-total-row strong { color: var(--brown-dark); min-width: 100px; text-align: right; }
+.total-final {
+  font-size: 1.1rem !important;
+  color: var(--rose-deep) !important;
+}
+.total-final span, .total-final strong { color: var(--rose-deep) !important; font-size: 1.1rem; }
+
+/*
+  Pie de la factura (`.inv-footer`).
+*/
+.inv-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--beige-mid);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+/* Mensaje de agradecimiento en el pie de la factura. */
+.inv-thanks {
+
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--rose-deep) !important;
+  font-size: 1rem !important;
+  margin-top: 0.3rem;
+}
+
+/*
+  Formulario de datos del comprador (`.inv-client-form`).
+*/
+.inv-client-form {
+  border: 1.5px dashed var(--rose-dark);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--rose-pale);
+}
+/* Título del formulario del comprador. */
+.inv-client-form h4 {
+
+  color: var(--rose-deep);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.inv-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  /* `grid-template-columns: 1fr 1fr;`: Dos columnas para los campos de nombre y teléfono. */
+  margin-bottom: 1rem;
+}
+.inv-fields input {
+  padding: 0.65rem 1rem;
+  border: 1.5px solid var(--rose-light);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--trans);
+  /* `padding`, `border`, `font-size`: Puedes ajustar el tamaño y estilo de los campos. */
+}
+/* `&:focus`: Cambia el color del borde al enfocar el campo. */
+.inv-fields input:focus { border-color: var(--rose-dark); }
+
+/* Botones post-factura */
+.invoice-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   13. MÓDULO CONTACTO
+   ==========================================================
+   Estilos para la sección de contacto.
+   - `background: var(--beige);`: Usa un color de fondo diferente.
+   ══════════════════════════════════════════════════════════ */
+.contact {
+  padding: 5rem 2rem;
+  background: var(--beige);
+  /* `background: var(--beige);`: Color de fondo para esta sección. */
+}
+.contact .section-header {
+  max-width: var(--max-w);
+  margin-left: auto; margin-right: auto;
+  margin-bottom: 3rem;
+}
+
+.contact-container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  /* `grid-template-columns: 1fr 1.6fr;`: Divide la sección en dos columnas,
+     una más ancha para el formulario. Puedes ajustar estas proporciones. */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Panel de información de contacto */
+.contact-info {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--beige-mid);
+}
+/* Título del panel de información de contacto. */
+.contact-info h3 {
+
+  margin-bottom: 1.5rem;
+  color: var(--rose-deep);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--beige-mid);
+}
+
+/* Ítem de información */
+/* `display: flex; gap: 1rem; align-items: flex-start;`: Alinea el ícono y el texto horizontalmente. */
+.contact-item {
+
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.contact-item i {
+  width: 40px; height: 40px;
+  background: var(--rose-pale);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--rose-deep);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+/* Estilos para el título (`<strong>`) de cada ítem de contacto. */
+.contact-item strong { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rose-deep); }
+/* Estilos para el párrafo (`<p>`) de cada ítem de contacto. */
+.contact-item p { color: var(--brown); font-size: 0.88rem; }
+
+/* Formulario de contacto */
+.contact-form {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--beige-mid);
+}
+/* Título del formulario de contacto. */
+.contact-form h3 {
+
+  display: flex; align-items: center; gap: 0.5rem;
+  color: var(--rose-deep);
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--beige-mid);
+}
+
+/*
+  Mensaje de éxito (`.form-success`) que aparece después de enviar el formulario.
+*/
+.form-success {
+  text-align: center;
+  padding: 1.5rem;
+  background: #e8f5e9;
+  border-radius: var(--radius-md);
+  color: #388e3c;
+  margin-top: 1rem;
+  /* `background` y `color`: Colores verde claro para indicar éxito. */
+}
+/* Estilos para el ícono dentro del mensaje de éxito. */
+.form-success i { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+
+/* ══════════════════════════════════════════════════════════
+   14. MÓDULO NOSOTROS / GALERÍA
+   ══════════════════════════════════════════════════════════ */
+.about {
+  /* `max-width` y `margin: 0 auto;`: Centra el contenido de la sección. */
+  padding: 5rem 2rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+/*
+  Contenedor principal de la sección "Nosotros" (`.about-container`).
+*/
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+/* Título del texto descriptivo. */
+.about-text h3 { margin-bottom: 1rem; color: var(--rose-deep); }
+/* Párrafos del texto descriptivo. */
+.about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+/*
+  Lista de valores (`.about-values`).
+  `display: flex; flex-direction: column; gap: 0.5rem;`: Organiza los ítems verticalmente.
+*/
+/* Lista de valores */
+.about-values {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.about-values li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--brown);
+}
+/* Estilos para el ícono dentro de cada ítem de la lista. */
+.about-values i { color: var(--rose-dark); }
+
+
+/* Galería en grid 2x2 */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+/* Cada ítem de la galería (`.gallery-item`). */
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1;
+}
+/* Imagen dentro del ítem de la galería. */
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+/* `&:hover img`: Cuando el cursor está sobre el ítem, la imagen se agranda ligeramente. */
+.gallery-item:hover img { transform: scale(1.08); }
+
+/* Overlay de la galería (`.gallery-overlay`) con ícono de lupa. */
+
+/* Overlay de la galería con ícono de lupa */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(196, 114, 138, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  font-size: 1.8rem;
+  opacity: 0;
+  /* `opacity: 0;`: Por defecto, el overlay es invisible. */
+  transition: opacity var(--trans);
+}
+/* `&:hover .gallery-overlay`: Cuando el cursor está sobre el ítem, el overlay se vuelve visible. */
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* Lightbox (modal de imagen grande) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 60px rgba(255,255,255,0.1);
+}
+/* Botón para cerrar el lightbox. */
+.lightbox-close {
+  position: absolute;
+  top: 20px; right: 25px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--trans);
+}
+/* `&:hover`: Efecto visual al pasar el mouse sobre el botón de cerrar. */
+.lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+
+
+/* ══════════════════════════════════════════════════════════
+   15. TOAST / NOTIFICACIÓN FLOTANTE
+   Aparece en la esquina inferior izquierda al agregar al carrito
+   ══════════════════════════════════════════════════════════ */
+.toast {
+  /* `position: fixed; bottom: 2rem; left: 2rem;`: Fija el toast en la esquina inferior izquierda. */
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 5000;
+  /* `border-left: 4px solid var(--rose-dark);`: Un borde de color a la izquierda para destacarlo. */
+  /* `transform: translateX(-200%);`: Por defecto, el toast está completamente fuera de la pantalla a la izquierda. */
+
+  background: var(--white);
+  border-left: 4px solid var(--rose-dark);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  transform: translateX(-200%);       /* Oculto fuera de pantalla */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* `transition: transform 0.4s ...;`: Anima el movimiento del toast. */
+}
+/* Estilos para el ícono dentro del toast. */
+.toast i { color: var(--rose-dark); font-size: 1.1rem; }
+/* La clase .show hace que el toast aparezca */
+.toast.show { transform: translateX(0); }
+
+
+/* ══════════════════════════════════════════════════════════
+   16. FOOTER
+   ══════════════════════════════════════════════════════════ */
+/*
+  Estilos para el pie de página (`.footer`).
+  - `background: var(--brown-dark);`: Color de fondo oscuro.
+*/
+.footer {
+  background: var(--brown-dark);
+  color: rgba(255,255,255,0.8);
+  padding: 3rem 2rem 1.5rem;
+}
+/* Contenedor principal del contenido del footer. */
+.footer-content {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+/*
+  Marca del footer (`.footer-brand`).
+*/
+/* Marca del footer */
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--rose-light);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  /* `flex-wrap: wrap;`: Permite que el texto se ajuste a varias líneas si es necesario. */
+}
+/* Estilos para el ícono dentro de la marca. */
+.footer-brand i { color: var(--rose); }
+.footer-brand p {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.25rem;
+}
+/*
+  Enlaces del footer (`.footer-links`).
+*/
+/* Links del footer */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+/* Estilos para cada enlace individual. */
+.footer-links a {
+
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  transition: color var(--trans);
+}
+.footer-links a:hover { color: var(--rose-light); }
+
+/* Redes sociales del footer */
+/* `justify-content: flex-end;`: Alinea los íconos a la derecha. */
+.footer-social {
+
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.footer-social a {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+  transition: all var(--trans);
+  /* `background: rgba(255,255,255,0.1);`: Fondo semitransparente. */
+}
+/* `&:hover`: Cambia el fondo y el color al pasar el mouse. */
+.footer-social a:hover {
+  background: var(--rose-dark);
+  color: var(--white);
+}
+
+/* Pie del footer */
+.footer-bottom {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  /* `color: rgba(255,255,255,0.4);`: Color de texto más tenue. */
+}
+/* Margen entre párrafos en el pie de página. */
+.footer-bottom p + p { margin-top: 0.25rem; }
+
+
+/* ══════════════════════════════════════════════════════════
+   17. ANIMACIONES de entrada (data-aos)
+   Implementadas con JS sin librería externa
+   ══════════════════════════════════════════════════════════ */
+/*
+  Estilos base para los elementos que tendrán animación de entrada (`[data-aos]`).
+  - `opacity: 0;`: Por defecto, los elementos están ocultos.
+  - `transform: translateY(30px);`: Los elementos están ligeramente desplazados hacia abajo.
+  - `transition: opacity 0.7s ease, transform 0.7s ease;`: Define una animación suave
+    para la opacidad y el movimiento.
+*/
+[data-aos] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+/* `&.aos-animate`: Cuando JavaScript añade esta clase, los elementos se vuelven visibles
+   y se mueven a su posición original, creando el efecto de animación. */
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+/*
+  Estilos para animaciones con diferentes direcciones (`fade-right`, `fade-left`).
+  - `transform: translateX(-40px);`: Desplaza el elemento 40px a la izquierda.
+*/
+[data-aos="fade-right"] { transform: translateX(-40px); }
+[data-aos="fade-right"].aos-animate { transform: translateX(0); }
+[data-aos="fade-left"] { transform: translateX(40px); }
+[data-aos="fade-left"].aos-animate { transform: translateX(0); }
+
+
+/* ══════════════════════════════════════════════════════════
+   18. DISEÑO RESPONSIVO (Mobile-first breakpoints)
+   ══════════════════════════════════════════════════════════ */
+/*
+  ── Tablet: hasta 1024px de ancho de pantalla ──
+  Estos estilos se aplican cuando el ancho de la pantalla es de 1024 píxeles o menos.
+  Esto es útil para adaptar el diseño a tablets o laptops pequeñas.
+*/
+@media (max-width: 1024px) {
+  /*
+    `products-grid`: Cambia la cuadrícula de productos a 2 columnas.
+    Originalmente era de 4 columnas en desktop.
+  */
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  /*
+    `features-grid`: Cambia la cuadrícula de características a 2 columnas.
+    Originalmente era de 3 columnas en desktop.
+  */
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  /*
+    `hero`: Cambia la sección Hero a una sola columna.
+    Originalmente era de 2 columnas (texto y carrusel).
+  */
+  .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+  /* Centra el carrusel en la sección Hero. */
+  .carousel-wrapper { max-width: 500px; margin: 0 auto; }
+  /* Alinea las estadísticas del Hero a la izquierda. */
+  .hero-stats { justify-content: flex-start; }
+  /*
+    `personalization-container`: Cambia la sección de personalización a una sola columna.
+    Originalmente era de 2 columnas (formulario y nota).
+  */
+  .personalization-container { grid-template-columns: 1fr; }
+  /*
+    `about-container`: Cambia la sección "Nosotros" a una sola columna.
+    Originalmente era de 2 columnas (texto y galería).
+  */
+  .about-container { grid-template-columns: 1fr; }
+}
+
+/*
+  ── Móvil: hasta 768px de ancho de pantalla ──
+  Estos estilos se aplican cuando el ancho de la pantalla es de 768 píxeles o menos.
+  Esto es típico para tablets en orientación vertical o celulares grandes.
+*/
+@media (max-width: 768px) {
+  /* `nav-toggle`: Hace visible el botón de hamburguesa. */
+  .nav-toggle { display: flex; }
+  /* `nav-links`: Estilos para el menú de navegación cuando se abre en móvil. */
+  .nav-links {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--white);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1999;
+    transform: translateX(-100%);     /* Oculto por defecto */
+    transition: transform 0.35s ease;
+    padding: 2rem; /* Relleno interno del menú. */
+  }
+  /* `&.open`: Cuando JavaScript añade la clase `open`, el menú se desliza desde la izquierda. */
+  .nav-links.open { transform: translateX(0); } /* Visible con clase .open */
+  /* Aumenta el tamaño de fuente de los enlaces en el menú móvil. */
+  .nav-links a { font-size: 1.1rem; }
+  /* Mueve el botón del carrito a la derecha en la barra de navegación móvil. */
+  .nav-cart-btn { margin-left: auto; }
+
+  /*
+    `footer-content`: Cambia el diseño del footer a una sola columna.
+  */
+  .footer-content { grid-template-columns: 1fr; text-align: center; }
+  /* Organiza los enlaces del footer en una fila y los centra. */
+  .footer-links { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  /* Centra los íconos de redes sociales. */
+  .footer-social { justify-content: center; }
+
+  /* `inv-client-grid` y `inv-fields`: Cambian a una sola columna en la factura. */
+  .inv-client-grid { grid-template-columns: 1fr; }
+  .inv-fields { grid-template-columns: 1fr; }
+
+  /* Contacto: una columna */
+  .contact-container { grid-template-columns: 1fr; }
+}
+
+/* ── Móvil pequeño: hasta 480px ── */
+/*
+  ── Móvil pequeño: hasta 480px de ancho de pantalla ──
+  Estos estilos se aplican a pantallas muy pequeñas, como la mayoría de los celulares.
+*/
+@media (max-width: 480px) {
+  /* `products-grid`: Cambia la cuadrícula de productos a una sola columna. */
+  .products-grid { grid-template-columns: 1fr; }
+  /* `features-grid`: Cambia la cuadrícula de características a una sola columna. */
+  .features-grid { grid-template-columns: 1fr; }
+  /* `hero-btns`: Organiza los botones del Hero en una columna vertical. */
+  .hero-btns { flex-direction: column; }
+  /* Reduce el espacio entre las estadísticas del Hero. */
+  .hero-stats { gap: 1rem; }
+  /* `cart-panel`: Hace que el panel del carrito ocupe todo el ancho de la pantalla. */
+  .cart-panel { width: 100%; }
+  /*
+    `toast`: Reposiciona el toast en la parte inferior central de la pantalla
+    y lo hace ocupar casi todo el ancho.
+  */
+  .toast { left: 1rem; right: 1rem; bottom: 1rem; }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   19. ESTILOS ESPECIALES PARA IMPRESIÓN (@print)
+   Solo aplican cuando el usuario imprime la página.
+   ==========================================================
+   Estos estilos se aplican ÚNICAMENTE cuando el usuario intenta imprimir la página.
+   Su objetivo es ocultar elementos innecesarios (como la navegación, el carrito, etc.)
+   y mostrar solo el contenido que se desea imprimir (la nota de pedido o la factura).
+   ══════════════════════════════════════════════════════════ */
+@media print {
+  /*
+    `body > *:not(.print-target)`: Oculta TODOS los elementos hijos directos del `<body>`
+    EXCEPTO el que tenga la clase `print-target`. Esto asegura que solo se imprima
+    la nota de pedido o la factura.
+  */
+  body > *:not(.print-target) { display: none !important; }
+  .print-target {
+    display: block !important;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    /* `position: fixed; top: 0; left: 0; width: 100%;`:
+       Posiciona el elemento a imprimir en la parte superior izquierda y le da todo el ancho,
+       como si fuera una hoja de papel. */
+    background: white;
+    padding: 2rem;
+  }
+  /* Quitar sombras y bordes para imprimir limpio */
+  .order-note, .invoice-document {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  /*
+    Oculta explícitamente otros elementos que no deben aparecer en la impresión.
+  */
+  .btn-print, .invoice-actions, .form-actions,
+  .navbar, .cart-panel, .overlay, .toast,
+  .footer { display: none !important; }
+  /* ════════════════════════════════════════════════════
+   MÓDULO 7 – MOCKUP CON IA
+   Agregar al final de css/styles.css
+   ════════════════════════════════════════════════════ */
+
+/* ── Sección general ─────────────────────────────── */
+.mockup-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, var(--bg-secondary, #f8f5f0) 0%, var(--bg-primary, #fff) 100%);
+}
+
+/* ── Layout principal: dos columnas ──────────────── */
+.mockup-main-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .mockup-main-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Panel de configuración (izquierda) ──────────── */
+.mockup-config-panel .form-card {
+  height: 100%;
+}
+
+/* ── Botón principal de generación ───────────────── */
+.btn-generate-mockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  margin-top: 1.2rem;
+  background: linear-gradient(135deg, var(--primary, #8b6f47), var(--primary-dark, #6d5336));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 18px rgba(139, 111, 71, 0.35);
+}
+
+.btn-generate-mockup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(139, 111, 71, 0.45);
+}
+
+.btn-generate-mockup:active {
+  transform: translateY(0);
+}
+
+.btn-generate-mockup i {
+  font-size: 1.1rem;
+}
+
+.btn-clear-mockup {
+  width: 100%;
+  margin-top: 0.7rem;
+  justify-content: center;
+}
+
+/* ── Panel de resultado (derecha) ────────────────── */
+.mockup-result-panel {
+  background: var(--bg-card, #fff);
+  border-radius: 20px;
+  border: 2px dashed var(--border, #e8ddd0);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.3s;
+  position: relative;
+}
+
+.mockup-result-panel:has(#mockupResult[style*="block"]) {
+  border-style: solid;
+  border-color: var(--primary, #8b6f47);
+}
+
+/* ── Estado vacío ────────────────────────────────── */
+.mockup-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-muted, #aaa);
+}
+
+.mockup-empty-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--bg-secondary, #f8f5f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--border, #c8b89a);
+}
+
+.mockup-empty-state h4 {
+  font-size: 1.15rem;
+  color: var(--text-secondary, #888);
+  margin: 0;
+}
+
+.mockup-empty-state p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ── Estado de carga ─────────────────────────────── */
+.mockup-loading {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  text-align: center;
+}
+
+.mockup-spinner {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  animation: spin 1.4s linear infinite;
+}
+
+.spinner-ring:nth-child(1) {
+  border-top-color: var(--primary, #8b6f47);
+  animation-duration: 1.0s;
+}
+
+.spinner-ring:nth-child(2) {
+  inset: 8px;
+  border-top-color: var(--accent, #d4a853);
+  animation-duration: 1.4s;
+  animation-direction: reverse;
+}
+
+.spinner-ring:nth-child(3) {
+  inset: 18px;
+  border-top-color: var(--primary-light, #c49a6c);
+  animation-duration: 1.8s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.mockup-loading h4 {
+  font-size: 1.1rem;
+  color: var(--text-primary, #333);
+  margin: 0;
+}
+
+.mockup-loading p {
+  font-size: 0.88rem;
+  color: var(--text-muted, #aaa);
+  margin: 0;
+  min-height: 1.2em;
+  transition: opacity 0.3s;
+}
+
+/* ── Estado de error ─────────────────────────────── */
+.mockup-error {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem;
+  text-align: center;
+}
+
+.mockup-error > i {
+  font-size: 3rem;
+  color: #e55;
+}
+
+.mockup-error h4 {
+  color: var(--text-primary, #333);
+  margin: 0;
+}
+
+.mockup-error p {
+  font-size: 0.9rem;
+  color: var(--text-muted, #888);
+  margin: 0;
+  max-width: 280px;
+}
+
+/* ── Resultado generado ──────────────────────────── */
+.mockup-result {
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.mockup-image-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f0ea, #ede5d8);
+  margin-bottom: 1.2rem;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.mockup-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: fadeInMockup 0.5s ease;
+}
+
+@keyframes fadeInMockup {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.mockup-image-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(139, 111, 71, 0.92);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.04em;
+}
+
+.mockup-result-info {
+  margin-bottom: 1rem;
+}
+
+.mockup-result-tag {
+  display: inline-block;
+  background: var(--bg-secondary, #f8f5f0);
+  color: var(--primary, #8b6f47);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mockup-result-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted, #888);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Acciones del resultado ──────────────────────── */
+.mockup-result-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.mockup-result-actions .btn-primary,
+.mockup-result-actions .btn-outline,
+.mockup-result-actions .btn-whatsapp {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mockup-result-actions .btn-primary {
+  background: var(--primary, #8b6f47);
+  color: #fff;
+  border: none;
+}
+
+.mockup-result-actions .btn-outline {
+  background: transparent;
+  color: var(--primary, #8b6f47);
+  border: 2px solid var(--primary, #8b6f47);
+}
+
+.mockup-result-actions .btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+  border: none;
+}
+
+.mockup-result-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+/* ── Input de archivo ────────────────────────────── */
+.input-file {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px dashed var(--border, #e8ddd0);
+  border-radius: 10px;
+  background: var(--bg-secondary, #f8f5f0);
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text-muted, #888);
+}

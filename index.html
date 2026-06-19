@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  SISTEMA WEB PARA GESTIÓN DE VENTAS, INVENTARIO Y PEDIDOS
+  PERSONALIZADOS EN EMPRENDIMIENTOS
+  ============================================================
+  Archivo: index.html
+  Descripción: Estructura principal de la Landing Page
+  Tecnología: HTML5 semántico
+  Fuentes: Google Fonts - 'Playfair Display' y 'Lato'
+  Íconos: Font Awesome 6
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersonaShop | Emprendimientos Personalizados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════
+       BARRA DE NAVEGACIÓN PRINCIPAL
+       ════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <i class="fa-solid fa-store"></i>
+      <span>PersonaShop</span>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Módulo 1: Inicio -->
+      <li><a href="#inicio"          data-section="inicio">         <i class="fa-solid fa-house"></i>            Inicio</a></li>
+      <!-- Módulo 2: Catálogo -->
+      <li><a href="#catalogo"        data-section="catalogo">       <i class="fa-solid fa-store"></i>            Catálogo</a></li>
+      <!-- Módulo 3: Personalización -->
+      <li><a href="#personalizacion" data-section="personalizacion"><i class="fa-solid fa-palette"></i>          Personalización</a></li>
+      <!-- Módulo 4: Facturas -->
+      <li><a href="#facturas"        data-section="facturas">       <i class="fa-solid fa-file-invoice"></i>     Facturas</a></li>
+      <!-- Módulo 5: Contacto -->
+      <li><a href="#contacto"        data-section="contacto">       <i class="fa-solid fa-envelope"></i>         Contacto</a></li>
+      <!-- Módulo 6: Nosotros -->
+      <li><a href="#nosotros"        data-section="nosotros">       <i class="fa-solid fa-circle-info"></i>      Nosotros</a></li>
+      <!-- Módulo 7: Mockup -->
+      <li><a href="#mockup"          data-section="mockup">         <i class="fa-solid fa-drafting-compass"></i> Mockup</a></li>
+    </ul>
+
+    <button class="nav-cart-btn" id="cartToggle" aria-label="Ver carrito">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════════
+       PANEL LATERAL DEL CARRITO
+       ════════════════════════════════════════════════ -->
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Mi Carrito</h3>
+      <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-summary">
+      <p>Subtotal: <strong id="cartSubtotal">₲ 0</strong></p>
+      <p class="cart-total-line">TOTAL: <strong id="cartTotal">₲ 0</strong></p>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-secondary" id="clearCart"><i class="fa-solid fa-trash"></i> Vaciar</button>
+      <button class="btn-primary"   id="checkoutBtn"><i class="fa-solid fa-file-invoice"></i> Generar Factura</button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 1 – INICIO / HERO
+       ════════════════════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-content" data-aos="fade-right">
+      <span class="hero-tag">Sistema de Gestión para Emprendimientos</span>
+      <h1 class="hero-title">Eleva tu<br/><em>emprendimiento</em><br/>al siguiente nivel</h1>
+      <p class="hero-desc">
+        Centraliza ventas, inventario y pedidos personalizados en una sola plataforma
+        elegante. Diseñada para emprendedores que buscan orden, profesionalismo y crecimiento.
+      </p>
+      <div class="hero-btns">
+        <a href="#catalogo"       class="btn-primary"><i class="fa-solid fa-store"></i>   Ver Catálogo</a>
+        <a href="#personalizacion" class="btn-outline"><i class="fa-solid fa-palette"></i> Personalizar Pedido</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>8</span><small>Productos</small></div>
+        <div class="stat"><span>100%</span><small>Personalizable</small></div>
+        <div class="stat"><span>24h</span><small>Seguimiento</small></div>
+      </div>
+    </div>
+
+    <div class="carousel-wrapper" data-aos="fade-left">
+      <div class="carousel" id="carousel">
+        <div class="slide active">
+          <img src="img/producto1.jpeg" alt="Producto personalizado 1" />
+          <div class="slide-caption">Productos únicos para ti</div>
+        </div>
+        <div class="slide">
+          <img src="img/producto2.jpeg" alt="Producto personalizado 2" />
+          <div class="slide-caption">Calidad garantizada</div>
+        </div>
+        <div class="slide">
+          <img src="img/producto3.jpeg" alt="Producto personalizado 3" />
+          <div class="slide-caption">Diseños exclusivos</div>
+        </div>
+        <div class="slide">
+          <img src="img/producto4.jpeg" alt="Producto personalizado 4" />
+          <div class="slide-caption">Enviamos a todo el país</div>
+        </div>
+      </div>
+      <button class="carousel-btn prev" id="prevSlide" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="carousel-btn next" id="nextSlide" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       SECCIÓN INFORMATIVA / CARACTERÍSTICAS
+       ════════════════════════════════════════════════ -->
+  <section class="features" id="caracteristicas">
+    <div class="section-header">
+      <span class="section-tag">¿Qué ofrecemos?</span>
+      <h2>Funcionalidades del Sistema</h2>
+      <p>Todo lo que necesitás para gestionar tu emprendimiento desde un solo lugar</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up" data-delay="0">
+        <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <h3>Gestión de Inventario</h3>
+        <p>Control de stock en tiempo real. El sistema actualiza automáticamente las existencias con cada venta.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-delay="100">
+        <div class="feature-icon"><i class="fa-solid fa-cart-plus"></i></div>
+        <h3>Carrito de Compras</h3>
+        <p>Experiencia de compra intuitiva. Los clientes seleccionan productos y los agregan fácilmente al carrito.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-delay="200">
+        <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+        <h3>Pedidos Personalizados</h3>
+        <p>Los clientes pueden agregar nombre, descripción y detalles especiales a cada producto solicitado.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-delay="300">
+        <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3>Seguimiento de Pedidos</h3>
+        <p>Estados: Pendiente → En Proceso → Terminado → Entregado. Total visibilidad del flujo de trabajo.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-delay="400">
+        <div class="feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <h3>Facturación</h3>
+        <p>Generación automática de facturas y tickets de venta con todos los detalles del pedido incluidos.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-delay="500">
+        <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Registro de Clientes</h3>
+        <p>Base de datos de clientes con historial de compras, datos de contacto y preferencias guardadas.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 2 – CATÁLOGO DE PRODUCTOS
+       ════════════════════════════════════════════════ -->
+  <section class="catalog" id="catalogo">
+    <div class="section-header">
+      <span class="section-tag">Nuestros Productos</span>
+      <h2>Catálogo</h2>
+      <p>Seleccioná los productos que querés y añadílos al carrito</p>
+    </div>
+
+    <div class="catalog-filter">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+      <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+      <button class="filter-btn" data-filter="ropa">Ropa</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+
+      <!-- PRODUCTO 1 -->
+      <div class="product-card" data-id="1" data-name="Taza Personalizada" data-price="20000" data-category="bebidas">
+        <div class="product-badge">Popular</div>
+        <div class="product-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3 class="product-name">Taza Personalizada</h3>
+        <p class="product-desc">Cerámica de alta calidad, apta para microondas y lavavajillas.</p>
+        <p class="product-price">₲ 20.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus" aria-label="Restar">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus" aria-label="Sumar">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 2 -->
+      <div class="product-card" data-id="2" data-name="Case Personalizado" data-price="85000" data-category="accesorios">
+        <div class="product-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3 class="product-name">Case Personalizado</h3>
+        <p class="product-desc">Funda para celular con diseño único, varios modelos disponibles.</p>
+        <p class="product-price">₲ 85.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 3 -->
+      <div class="product-card" data-id="3" data-name="Mouse Pad" data-price="20000" data-category="accesorios">
+        <div class="product-icon"><i class="fa-solid fa-computer-mouse"></i></div>
+        <h3 class="product-name">Mouse Pad</h3>
+        <p class="product-desc">Superficie antideslizante con impresión de alta definición.</p>
+        <p class="product-price">₲ 20.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 4 -->
+      <div class="product-card" data-id="4" data-name="Taza Mágica" data-price="30000" data-category="bebidas">
+        <div class="product-badge new">Nuevo</div>
+        <div class="product-icon"><i class="fa-solid fa-wand-sparkles"></i></div>
+        <h3 class="product-name">Taza Mágica</h3>
+        <p class="product-desc">Imagen que aparece con el calor. Ideal para regalos sorpresa.</p>
+        <p class="product-price">₲ 30.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 5 -->
+      <div class="product-card" data-id="5" data-name="Bolígrafos Personalizados" data-price="25000" data-category="accesorios">
+        <div class="product-icon"><i class="fa-solid fa-pen-nib"></i></div>
+        <h3 class="product-name">Bolígrafos Personalizados</h3>
+        <p class="product-desc">Set de bolígrafos con nombre o logo empresarial grabado.</p>
+        <p class="product-price">₲ 25.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 6 -->
+      <div class="product-card" data-id="6" data-name="Termo Personalizado" data-price="65000" data-category="bebidas">
+        <div class="product-icon"><i class="fa-solid fa-bottle-water"></i></div>
+        <h3 class="product-name">Termo Personalizado</h3>
+        <p class="product-desc">Acero inoxidable doble pared. Mantiene temperatura 12 horas.</p>
+        <p class="product-price">₲ 65.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 7 -->
+      <div class="product-card" data-id="7" data-name="Remera Personalizada" data-price="90000" data-category="ropa">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-icon"><i class="fa-solid fa-shirt"></i></div>
+        <h3 class="product-name">Remera Personalizada</h3>
+        <p class="product-desc">100% algodón. Impresión de alta calidad que no se desvanece.</p>
+        <p class="product-price">₲ 90.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTO 8 -->
+      <div class="product-card" data-id="8" data-name="Vaso para Café Sublimable" data-price="65000" data-category="bebidas">
+        <div class="product-icon"><i class="fa-solid fa-coffee"></i></div>
+        <h3 class="product-name">Vaso para Café Sublimable</h3>
+        <p class="product-desc">Vaso de vidrio templado con funda neoprene personalizable.</p>
+        <p class="product-price">₲ 65.000</p>
+        <div class="qty-control">
+          <button class="qty-btn minus">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="99" />
+          <button class="qty-btn plus">+</button>
+        </div>
+        <div class="product-btns">
+          <button class="btn-add-cart btn-primary"><i class="fa-solid fa-cart-plus"></i> Agregar</button>
+          <button class="btn-customize btn-outline"><i class="fa-solid fa-pen"></i> Personalizar</button>
+        </div>
+      </div>
+
+    </div><!-- fin products-grid -->
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 3 – PERSONALIZACIÓN
+       ════════════════════════════════════════════════ -->
+  <section class="personalization" id="personalizacion">
+    <div class="section-header">
+      <span class="section-tag">Hacelo tuyo</span>
+      <h2>Personalización de Pedido</h2>
+      <p>Completá el formulario y te contactaremos para coordinar los detalles</p>
+    </div>
+
+    <div class="personalization-container">
+
+      <div class="personalization-form-wrap">
+        <div class="form-card">
+          <h3><i class="fa-solid fa-pen-fancy"></i> Datos de Personalización</h3>
+
+          <div class="form-group">
+            <label for="clientName"><i class="fa-solid fa-user"></i> Nombre del cliente *</label>
+            <input type="text" id="clientName" placeholder="Ej: María González" required />
+          </div>
+          <div class="form-group">
+            <label for="clientPhone"><i class="fa-solid fa-phone"></i> Teléfono</label>
+            <input type="tel" id="clientPhone" placeholder="Ej: 0981 123 456" />
+          </div>
+          <div class="form-group">
+            <label for="customProduct"><i class="fa-solid fa-box"></i> Producto a personalizar *</label>
+            <select id="customProduct" required>
+              <option value="">-- Seleccioná un producto --</option>
+              <option value="Taza Personalizada">Taza Personalizada – ₲ 20.000</option>
+              <option value="Case Personalizado">Case Personalizado – ₲ 85.000</option>
+              <option value="Mouse Pad">Mouse Pad – ₲ 20.000</option>
+              <option value="Taza Mágica">Taza Mágica – ₲ 30.000</option>
+              <option value="Bolígrafos Personalizados">Bolígrafos Personalizados – ₲ 25.000</option>
+              <option value="Termo Personalizado">Termo Personalizado – ₲ 65.000</option>
+              <option value="Remera Personalizada">Remera Personalizada – ₲ 90.000</option>
+              <option value="Vaso para Café Sublimable">Vaso para Café Sublimable – ₲ 65.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customText"><i class="fa-solid fa-font"></i> Texto para el producto</label>
+            <input type="text" id="customText" placeholder="Ej: 'Para mi mejor amiga ❤' o 'Empresa XYZ'" />
+          </div>
+          <div class="form-group">
+            <label for="customQty"><i class="fa-solid fa-hashtag"></i> Cantidad</label>
+            <input type="number" id="customQty" value="1" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="customDesc"><i class="fa-solid fa-message"></i> Descripción detallada</label>
+            <textarea id="customDesc" rows="4"
+              placeholder="Describí cómo querés el diseño: colores, imágenes, estilo, tamaño, material..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="deliveryDate"><i class="fa-solid fa-calendar"></i> Fecha de entrega deseada</label>
+            <input type="date" id="deliveryDate" />
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary"   id="previewOrderBtn"><i class="fa-solid fa-eye"></i> Vista previa</button>
+            <button class="btn-secondary" id="clearFormBtn"><i class="fa-solid fa-eraser"></i> Limpiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-note-wrap" id="orderNoteWrap">
+        <div class="order-note" id="orderNote">
+          <div class="note-header">
+            <div class="note-logo"><i class="fa-solid fa-store"></i><span>PersonaShop</span></div>
+            <div class="note-title"><h3>NOTA DE PEDIDO</h3><p id="noteOrderNum">Nº 000001</p></div>
+          </div>
+          <div class="note-body">
+            <div class="note-row"><span>Cliente:</span>  <strong id="noteClient">—</strong></div>
+            <div class="note-row"><span>Teléfono:</span> <strong id="notePhone">—</strong></div>
+            <div class="note-row"><span>Producto:</span> <strong id="noteProduct">—</strong></div>
+            <div class="note-row"><span>Texto:</span>    <strong id="noteText">—</strong></div>
+            <div class="note-row"><span>Cantidad:</span> <strong id="noteQty">—</strong></div>
+            <div class="note-row"><span>Entrega:</span>  <strong id="noteDate">—</strong></div>
+            <div class="note-desc-row"><span>Descripción:</span><p id="noteDesc">—</p></div>
+          </div>
+          <div class="note-footer">
+            <p>Fecha de emisión: <strong id="noteEmission">—</strong></p>
+            <p class="note-thanks">¡Gracias por tu pedido!</p>
+          </div>
+          <div class="note-signature"><div class="sig-line"></div><p>Firma / Sello</p></div>
+        </div>
+        <button class="btn-print" id="printOrderBtn">
+          <i class="fa-solid fa-print"></i> Imprimir Nota de Pedido
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 4 – FACTURAS
+       ════════════════════════════════════════════════ -->
+  <section class="invoices" id="facturas">
+    <div class="section-header">
+      <span class="section-tag">Comprobantes</span>
+      <h2>Facturas y Tickets</h2>
+      <p>Registro de todas las ventas realizadas en esta sesión</p>
+    </div>
+
+    <div class="invoice-area" id="invoiceArea">
+      <div class="invoice-empty" id="invoiceEmpty">
+        <i class="fa-regular fa-file-lines"></i>
+        <p>Aún no hay facturas generadas.</p>
+        <p>Agregá productos al carrito y hacé clic en <strong>Generar Factura</strong>.</p>
+      </div>
+
+      <div class="invoice-document" id="invoiceDocument" style="display:none;">
+        <div class="invoice-header">
+          <div class="inv-company">
+            <div class="inv-logo"><i class="fa-solid fa-store"></i> PersonaShop</div>
+            <p>Emprendimiento de productos personalizados</p>
+            <p>Tel: 0981 000 000 | personashop@email.com</p>
+          </div>
+          <div class="inv-meta">
+            <div class="inv-title">FACTURA</div>
+            <p>Nº: <strong id="invNumber">—</strong></p>
+            <p>Fecha: <strong id="invDate">—</strong></p>
+            <p>Hora: <strong id="invTime">—</strong></p>
+          </div>
+        </div>
+        <div class="inv-client-section">
+          <h4>Datos del cliente</h4>
+          <div class="inv-client-grid">
+            <p>Nombre: <strong id="invClientName">—</strong></p>
+            <p>Teléfono: <strong id="invClientPhone">—</strong></p>
+          </div>
+        </div>
+        <table class="inv-table">
+          <thead>
+            <tr><th>#</th><th>Producto</th><th>Cant.</th><th>P. Unit.</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+        <div class="inv-totals">
+          <div class="inv-total-row"><span>Subtotal:</span>  <strong id="invSubtotal">₲ 0</strong></div>
+          <div class="inv-total-row"><span>IVA (10%):</span> <strong id="invIva">₲ 0</strong></div>
+          <div class="inv-total-row total-final"><span>TOTAL:</span> <strong id="invTotal">₲ 0</strong></div>
+        </div>
+        <div class="inv-footer">
+          <p>Condición de pago: Contado</p>
+          <p class="inv-thanks">¡Gracias por tu compra en PersonaShop! 🛍️</p>
+        </div>
+        <div class="inv-client-form" id="invClientForm">
+          <h4><i class="fa-solid fa-user-pen"></i> Datos del comprador (opcional)</h4>
+          <div class="inv-fields">
+            <input type="text" id="buyerName"  placeholder="Nombre del comprador" />
+            <input type="tel"  id="buyerPhone" placeholder="Teléfono" />
+          </div>
+          <button class="btn-primary" id="generateInvoiceBtn">
+            <i class="fa-solid fa-file-invoice"></i> Confirmar y Generar Factura
+          </button>
+        </div>
+      </div>
+
+      <div class="invoice-actions" id="invoiceActions" style="display:none;">
+        <button class="btn-primary"   id="printInvoiceBtn"><i class="fa-solid fa-print"></i> Imprimir Factura</button>
+        <button class="btn-secondary" id="newSaleBtn"><i class="fa-solid fa-plus"></i> Nueva Venta</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 5 – CONTACTO
+       ════════════════════════════════════════════════ -->
+  <section class="contact" id="contacto">
+    <div class="section-header">
+      <span class="section-tag">Escribinos</span>
+      <h2>Contacto</h2>
+      <p>¿Tenés preguntas o querés hacer un pedido especial? ¡Estamos aquí!</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Información de contacto</h3>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><strong>Teléfono / WhatsApp</strong><p>0981 000 000</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><strong>Email</strong><p>personashop@email.com</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-instagram"></i>
+          <div><strong>Instagram</strong><p>@personashop</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-clock"></i>
+          <div><strong>Horario de atención</strong><p>Lun–Vie: 8:00–18:00 | Sáb: 8:00–12:00</p></div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div id="contactForm" class="contact-form">
+          <h3><i class="fa-solid fa-paper-plane"></i> Envianos un mensaje</h3>
+          <div class="form-group">
+            <label for="contactName">Nombre completo *</label>
+            <input type="text" id="contactName" placeholder="Tu nombre" />
+            <span class="field-error" id="errContactName"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email *</label>
+            <input type="email" id="contactEmail" placeholder="tu@email.com" />
+            <span class="field-error" id="errContactEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">Teléfono</label>
+            <input type="tel" id="contactPhone" placeholder="0981 000 000" />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Asunto *</label>
+            <select id="contactSubject">
+              <option value="">-- Seleccioná un asunto --</option>
+              <option value="pedido">Consulta sobre pedido</option>
+              <option value="precio">Precio y disponibilidad</option>
+              <option value="personalizado">Pedido personalizado</option>
+              <option value="mayorista">Compra mayorista</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="field-error" id="errContactSubject"></span>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Mensaje *</label>
+            <textarea id="contactMessage" rows="4" placeholder="Escribí tu consulta aquí..."></textarea>
+            <span class="field-error" id="errContactMessage"></span>
+          </div>
+          <button class="btn-primary btn-full" id="sendContactBtn">
+            <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+          </button>
+          <div class="form-success" id="contactSuccess" style="display:none;">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>¡Mensaje enviado! Te responderemos pronto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 6 – NOSOTROS / GALERÍA
+       ════════════════════════════════════════════════ -->
+  <section class="about" id="nosotros">
+    <div class="section-header">
+      <span class="section-tag">Nuestra historia</span>
+      <h2>Sobre Nosotros</h2>
+      <p>Conocé quiénes somos y por qué hacemos lo que hacemos</p>
+    </div>
+    <div class="about-container">
+      <div class="about-text" data-aos="fade-right">
+        <h3>Emprendiendo con pasión</h3>
+        <p>Somos un emprendimiento familiar dedicado a la creación de productos personalizados
+        de alta calidad. Nuestro sistema de gestión nos permite atender cada pedido con
+        la atención al detalle que merecés.</p>
+        <p>Creemos que cada producto cuenta una historia. Ya sea un regalo para alguien especial
+        o una remera para tu empresa, ponemos el mismo amor y dedicación en cada pieza.</p>
+        <ul class="about-values">
+          <li><i class="fa-solid fa-check-circle"></i> Calidad en cada producto</li>
+          <li><i class="fa-solid fa-check-circle"></i> Entregas puntuales</li>
+          <li><i class="fa-solid fa-check-circle"></i> Atención personalizada</li>
+          <li><i class="fa-solid fa-check-circle"></i> Precios accesibles</li>
+        </ul>
+      </div>
+      <div class="gallery" id="gallery" data-aos="fade-left">
+        <div class="gallery-item" data-src="img/producto1.jpeg">
+          <img src="img/producto1.jpeg" alt="Galería 1" />
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="img/producto2.jpeg">
+          <img src="img/producto2.jpeg" alt="Galería 2" />
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="img/producto3.jpeg">
+          <img src="img/producto3.jpeg" alt="Galería 3" />
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="images/4(2).jpg">
+          <img src="img/producto4.jpeg" alt="Galería 4" />
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+       MÓDULO 7 – GENERADOR DE MOCKUP CON IA
+       El cliente elige producto, describe el diseño y
+       la IA genera la imagen visual al instante.
+       ════════════════════════════════════════════════ -->
+  <section class="mockup-section" id="mockup">
+    <div class="section-header">
+      <span class="section-tag">Powered by IA</span>
+      <h2>Generador de Mockup</h2>
+      <p>Describí tu diseño y la IA lo visualiza al instante sobre el producto</p>
+    </div>
+
+    <div class="mockup-main-container">
+
+      <!-- Panel izquierdo: configuración -->
+      <div class="mockup-config-panel">
+        <div class="form-card">
+          <h3><i class="fa-solid fa-drafting-compass"></i> Configurá tu Mockup</h3>
+
+          <div class="form-group">
+            <label for="mockupProduct"><i class="fa-solid fa-box"></i> Producto *</label>
+            <select id="mockupProduct" required>
+              <option value="">-- Seleccioná un producto --</option>
+              <option value="taza">☕ Taza Personalizada</option>
+              <option value="case">📱 Case Personalizado</option>
+              <option value="mousepad">🖱️ Mouse Pad</option>
+              <option value="taza-magica">✨ Taza Mágica</option>
+              <option value="boligrafos">✒️ Bolígrafos Personalizados</option>
+              <option value="termo">🧉 Termo Personalizado</option>
+              <option value="remera">👕 Remera Personalizada</option>
+              <option value="vaso-cafe">☕ Vaso para Café Sublimable</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mockupColors"><i class="fa-solid fa-palette"></i> Colores del diseño</label>
+            <input type="text" id="mockupColors" placeholder="Ej: Azul marino y dorado, tonos pastel..." />
+          </div>
+
+          <div class="form-group">
+            <label for="mockupText"><i class="fa-solid fa-font"></i> Texto o nombre a incluir</label>
+            <input type="text" id="mockupText" placeholder="Ej: Feliz cumpleaños Juan, Logo Empresa..." />
+          </div>
+
+          <div class="form-group">
+            <label for="mockupStyle"><i class="fa-solid fa-wand-magic-sparkles"></i> Estilo visual</label>
+            <select id="mockupStyle">
+              <option value="minimalista">Minimalista y elegante</option>
+              <option value="colorido">Colorido y llamativo</option>
+              <option value="floral">Floral / Naturaleza</option>
+              <option value="geometrico">Geométrico / Moderno</option>
+              <option value="vintage">Vintage / Retro</option>
+              <option value="infantil">Infantil / Divertido</option>
+              <option value="corporativo">Corporativo / Empresarial</option>
+              <option value="personalizado">Personalizado (describir abajo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mockupDesc"><i class="fa-solid fa-message"></i> Descripción detallada del diseño *</label>
+            <textarea id="mockupDesc" rows="5"
+              placeholder="Describí con detalle: qué imágenes, símbolos, colores exactos, posición del texto, si tiene fondo, íconos especiales, etc.&#10;&#10;Ej: Una taza blanca con flores de lavanda moradas, el nombre 'Mamá' en letras cursivas doradas centradas."></textarea>
+          </div>
+
+          <button class="btn-generate-mockup" id="generateMockupBtn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Generar Mockup con IA</span>
+          </button>
+
+          <button class="btn-secondary btn-clear-mockup" id="clearMockupBtn">
+            <i class="fa-solid fa-eraser"></i> Limpiar
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel derecho: resultado -->
+      <div class="mockup-result-panel" id="mockupResultPanel">
+
+        <!-- Estado vacío -->
+        <div class="mockup-empty-state" id="mockupEmptyState">
+          <div class="mockup-empty-icon"><i class="fa-solid fa-image"></i></div>
+          <h4>Tu mockup aparecerá aquí</h4>
+          <p>Completá los datos y hacé clic en <strong>Generar Mockup con IA</strong></p>
+        </div>
+
+        <!-- Loading -->
+        <div class="mockup-loading" id="mockupLoading" style="display:none;">
+          <div class="mockup-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+          </div>
+          <h4>La IA está creando tu mockup...</h4>
+          <p id="mockupLoadingMsg">Analizando descripción del diseño...</p>
+        </div>
+
+        <!-- Error -->
+        <div class="mockup-error" id="mockupError" style="display:none;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <h4>No se pudo generar el mockup</h4>
+          <p id="mockupErrorMsg">Intentá de nuevo con otra descripción.</p>
+          <button class="btn-secondary" id="retryMockupBtn">
+            <i class="fa-solid fa-rotate-right"></i> Reintentar
+          </button>
+        </div>
+
+        <!-- Resultado generado -->
+        <div class="mockup-result" id="mockupResult" style="display:none;">
+          <div class="mockup-image-container">
+            <div class="mockup-image-badge">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generado por IA
+            </div>
+            <img id="mockupGeneratedImg" src="" alt="Mockup generado por IA" />
+          </div>
+          <div class="mockup-result-info">
+            <div class="mockup-result-tag" id="mockupResultProductTag">—</div>
+            <p class="mockup-result-desc" id="mockupResultDescTag">—</p>
+          </div>
+          <div class="mockup-result-actions">
+            <button class="btn-primary" id="downloadMockupBtn">
+              <i class="fa-solid fa-download"></i> Descargar
+            </button>
+            <button class="btn-outline" id="regenerateMockupBtn">
+              <i class="fa-solid fa-rotate-right"></i> Regenerar
+            </button>
+            <button class="btn-whatsapp" id="shareMockupBtn">
+              <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+            </button>
+          </div>
+        </div>
+
+      </div><!-- fin mockup-result-panel -->
+
+    </div><!-- fin mockup-main-container -->
+  </section>
+
+
+  <!-- Toast / Notificación -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Producto agregado</span>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <i class="fa-solid fa-store"></i> PersonaShop
+        <p>Sistema de Gestión para Emprendimientos</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#personalizacion">Personalización</a>
+        <a href="#facturas">Facturas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#mockup">Mockup IA</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PersonaShop · Sistema Web para Gestión de Emprendimientos</p>
+      <p>DESARROLLADORA FABIANA MENDOZA</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Módulo 7: Generador de Mockup con IA -->
+  <script src="js/mockup.js"></script>
+
+</body>
+</html>
